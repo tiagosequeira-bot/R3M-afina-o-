@@ -1610,6 +1610,7 @@ table.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padd
 .grp .btn.hb{border:0;border-radius:0;min-height:40px;background:#fff}.grp .btn.hb+.btn.hb{border-left:1px solid #e2e2e2}
 .grp .glbl{font-size:12px;font-weight:700;color:#1d6f42;background:#e7f3ec;align-self:stretch;display:flex;align-items:center;padding:0 10px;border-right:1px solid #cfcfcf}
 .grp .btn.hb.dirty{background:var(--brand);color:#fff}
+.top{position:relative}.verb{position:absolute;top:6px;right:max(3vw,14px);z-index:2;background:var(--brand);color:#fff;font-weight:700;font-size:13px;padding:4px 11px;border-radius:999px;white-space:nowrap}
 @media(max-width:700px){.tbar .brand{border:0;padding:0;flex-basis:100%}.abar .grow{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.tabs,.noprint{display:none!important}main{padding:0}.view{display:none!important}#view-guia{display:block!important}}
@@ -1625,6 +1626,7 @@ table.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padd
     <label class="fld fsel"><span class="lbl">Saco</span><select id="selSaco" aria-label="Saco (Nº da Ficha de Produção)"></select></label>
     <div class="fld"><span class="lbl">Estado</span><div class="pills"><span id="pillTop" class="pill p-off">—</span><span id="pillPerfil" class="pill p-off" title="Conjunto de valores (desvios e parâmetros) usado nas contas">—</span></div></div>
     <button id="bInstall" class="btn y" hidden>Instalar como app</button>
+    <span id="verBadge" class="verb" title="Número da versão da app">Versão</span>
   </div>
   <div class="abar">
     <span id="sync" class="sync">Dados do Excel</span>
@@ -3615,6 +3617,9 @@ if (window.R3MAndroid) {
   setTimeout(() => setSync('Guardado neste aparelho'), 0);
 }
 // Versão web (iPad com iPadOS antigo, fora do Claude): os ficheiros descarregam pelo Safari (vão para Ficheiros › Transferências)
+// Nota da versão (canto superior direito). Ao lançar uma versão nova para o tablet, subir VERSAO_APP.
+const VERSAO_APP = '2';
+document.getElementById('verBadge').textContent = 'Versão ' + (window.R3M_CFG0_VER || VERSAO_APP);
 if (window.R3M_WEB && !window.R3MAndroid) {
   downloadsApi = {save: ({filename, data}) => {
     const b = data instanceof Blob ? data : new Blob([data]), url = URL.createObjectURL(b), a = document.createElement('a');
